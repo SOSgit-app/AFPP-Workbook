@@ -605,6 +605,34 @@ body {
   margin-bottom: 0;
 }
 
+.position-paper-id {
+  margin: 18px 0 6px;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  font-size: 1.02rem;
+  color: #111;
+}
+
+.position-paper-id-note {
+  margin-top: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+ol.pp-num {
+  list-style: none;
+  padding-left: 1.6em;
+  counter-reset: ppnum;
+}
+
+ol.pp-num > li {
+  counter-increment: ppnum;
+}
+
+ol.pp-num > li::before {
+  content: "(" counter(ppnum) ") ";
+  font-weight: 700;
+}
+
 .phase-2 { background: rgba(58, 134, 200, 0.06); }
 .phase-3 { background: rgba(197, 150, 26, 0.06); }
 .phase-4 { background: rgba(29, 128, 79, 0.06); }

@@ -586,11 +586,13 @@
 
   function workbookContentCompleteExceptCert() {
     // Treat certificate fields as the final unlock step — content must be done first.
+    // Instruction-only sections (Saving Your Work) have no required fields and do not block download.
     var steps = Workbook.getSteps();
     for (var s = 0; s < steps.length; s++) {
       var step = steps[s];
       if (!step || step.optional) continue;
       if (step.id === 9) continue; // Download & Submit / certificate details
+      if (!stepHasRequiredFields(s)) continue;
       if (!Workbook.isStepComplete(s)) return false;
     }
     return true;
